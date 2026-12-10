@@ -28,7 +28,7 @@
   body { margin: 0; padding: 22px; background: var(--fondo); color: var(--texto);
          font-family: 'Varela Round', Arial, Helvetica, sans-serif; line-height: 1.4; }
   .contenedor { max-width: 1000px; margin: 0 auto; }
-  h2 { font-size: 13px; font-weight: normal; color: var(--texto-suave); margin: 26px 0 8px; letter-spacing: .2px; }
+  h2 { font-size: 21px; font-weight: normal; color: var(--rosa-claro); margin: 34px 0 12px; padding: 4px 0 4px 12px; border-left: 4px solid var(--acento); letter-spacing: .2px; }
   .encabezado { border-radius: 12px; padding: 22px 24px; border: 1px solid rgba(190, 52, 85, .45);
     background: radial-gradient(120% 160% at 100% 100%, #B72D4E 0%, #5A1830 38%, #0E1219 72%); }
   .logo { height: 48px; display: block; margin-bottom: 14px; }
@@ -76,19 +76,32 @@
   a.bl { font-size: 12px; color: #fff; text-decoration: none; background: var(--acento); border: 1px solid var(--acento); border-radius: 8px; padding: 6px 14px; display: inline-block; }
   a.bl.sec { background: transparent; }
   a.bl:hover { filter: brightness(1.15); }
-  .fechas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
-  button.fch { text-align: left; border: 1px solid var(--acento-borde); background: var(--tarjeta); color: #fff; border-radius: 12px; padding: 10px 16px; font-size: 13px; min-width: 160px; }
-  button.fch small { display: block; color: var(--texto-suave); font-size: 11px; margin-top: 2px; }
-  button.fch.ok small { color: var(--verde); }
-  button.fch.sel { border-color: var(--acento); background: rgba(190, 52, 85, .25); }
-  .det2 { background: var(--tarjeta); border: 1px solid var(--acento); border-radius: 12px; padding: 16px 18px; }
-  .det2 h4 { margin: 0 0 2px; font-size: 15px; font-weight: normal; }
-  .det2 .sub { font-size: 12px; color: var(--rosa-claro); margin-bottom: 4px; }
+  .clase { padding: 16px 0; border-top: 1px solid rgba(255, 255, 255, .12); }
+  .clase:first-child { border-top: 0; padding-top: 4px; }
+  .cl-cab { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .cl-tit { font-size: 16px; color: #fff; }
+  .cl-badge { font-size: 11px; border-radius: 999px; padding: 3px 12px; }
+  .cl-badge.ok { background: rgba(47, 180, 124, .18); color: var(--verde); }
+  .cl-badge.prox { background: rgba(242, 169, 59, .18); color: var(--amarillo); }
+  .cl-sub { font-size: 13px; color: var(--rosa-claro); margin: 4px 0 10px; }
+  .clase .enl { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; }
+  details.cont { margin: 0 0 12px; border: 1px solid rgba(255, 255, 255, .1); border-radius: 10px; padding: 8px 12px; }
+  details.cont > summary { cursor: pointer; font-size: 12px; color: var(--rosa-claro); }
+  details.cont .mod2:first-of-type { border-top: 0; margin-top: 8px; }
   .mod2 { border-top: 1px solid rgba(255, 255, 255, .12); padding-top: 10px; margin-top: 12px; }
   .mod2 .mt { color: var(--rosa-claro); font-size: 12px; margin-bottom: 4px; }
   .mod2 p { margin: 4px 0 6px; font-size: 13px; }
   .mod2 ul { margin: 0; padding-left: 18px; font-size: 12px; color: var(--texto-suave); }
   .mod2 .enl { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
+  details.opina { margin-top: 26px; }
+  details.opina > summary { list-style: none; cursor: pointer; display: inline-block; background: var(--acento); color: #fff; border-radius: 10px; padding: 10px 22px; font-size: 14px; }
+  details.opina > summary::-webkit-details-marker { display: none; }
+  details.opina > summary::after { content: ' ▾'; }
+  details.opina[open] > summary::after { content: ' ▴'; }
+  .testimonios { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 14px; }
+  .testi { background: var(--tarjeta); border: 1px solid var(--acento-borde); border-left: 4px solid var(--acento); border-radius: 12px; padding: 14px 16px; }
+  .testi q { display: block; font-size: 14px; quotes: '\201C' '\201D'; }
+  .testi .quien { font-size: 12px; color: var(--rosa-claro); margin-top: 8px; }
   details.modulo { background: var(--tarjeta); border: 1px solid var(--acento-borde); border-radius: 12px; margin-bottom: 10px; }
   details.modulo > summary { list-style: none; cursor: pointer; padding: 14px 18px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
   details.modulo > summary::-webkit-details-marker { display: none; }
@@ -104,9 +117,7 @@
   .acciones { display: flex; gap: 8px; }
   button.sec { background: transparent; border: 1px solid var(--acento); }
   @media print {
-    .det2[hidden] { display: block !important; }
-    .fechas { display: none; }
-    @page { size: A4; margin: 10mm; }
+        @page { size: A4; margin: 10mm; }
     html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: var(--fondo) !important; }
     body { padding: 0; }
     .no-imprimir { display: none !important; }
@@ -137,6 +148,16 @@
     if (urlOk(m.grabacion)) x += '<a class="bl" target="_blank" rel="noopener" href="' + esc(m.grabacion) + '">Ver grabación</a>';
     return x;
   }
+  function listaNum(ns) {
+    return ns.length > 1 ? ns.slice(0, -1).join(', ') + ' y ' + ns[ns.length - 1] : String(ns[0]);
+  }
+  function barraAsistencia(k, a) {
+    return '<div class="bloque"><div class="cab"><span>Asistencia · ' + num(k.presentes) + ' presentes</span>' +
+      '<span>' + pct(k.pct) + '</span></div>' +
+      '<div class="pista"><div class="relleno" style="width:' + Math.min(100, k.pct) + '%"></div></div>' +
+      '<div class="det">SENCE ' + num(k.presSence) + ' de ' + num(a.baseSence) + ' (' + pct(k.pctSence) + ')' +
+      ' · Sin SENCE ' + num(k.presSin) + ' de ' + num(a.baseSin) + ' (' + pct(k.pctSin) + ')</div></div>';
+  }
   function listaModulos(ms) {
     var n = ms.map(function (m) { return 'el módulo ' + m.modulo; });
     return n.length > 1 ? n.slice(0, -1).join(', ') + ' y ' + n[n.length - 1] : n[0];
@@ -153,11 +174,14 @@
     }
     return '';
   }
-  window.selClase = function (n) {
-    window.claseSel = n;
-    document.querySelectorAll('.fch').forEach(function (b) { b.classList.toggle('sel', Number(b.getAttribute('data-n')) === n); });
-    document.querySelectorAll('.det2').forEach(function (p) { p.hidden = Number(p.getAttribute('data-n')) !== n; });
-  };
+  // Comentarios de participantes (chat de la clase).
+  var TESTIMONIOS = [
+    { nombre: 'Joel Oñate', texto: 'Muchas gracias por la oportunidad de poder estudiar algo tan competitivo' },
+    { nombre: 'Lorena Cortes', texto: 'Muchas gracias por las explicaciones, todo fue nuevo para mi !!! saludos!' },
+    { nombre: 'Eddie Bryan Perez Oyarce', texto: 'Me impresionó que se actualizaran las IA' },
+    { nombre: 'Gleny Saez', texto: 'Mucho conocimiento' },
+    { nombre: 'Alejandro Baeza Carvajal', texto: 'Muy buenos hacks de Diego, buenas noches' }
+  ];
   function esc(t) {
     return String(t === null || t === undefined ? '' : t)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -186,10 +210,10 @@
   var abiertos = [];
   function abrirTodos() {
     abiertos = [];
-    document.querySelectorAll('details.modulo').forEach(function (x, i) { if (x.open) abiertos.push(i); x.open = true; });
+    document.querySelectorAll('details.modulo, details.cont, details.opina').forEach(function (x, i) { if (x.open) abiertos.push(i); x.open = true; });
   }
   function restaurar() {
-    document.querySelectorAll('details.modulo').forEach(function (x, i) { x.open = abiertos.indexOf(i) >= 0; });
+    document.querySelectorAll('details.modulo, details.cont, details.opina').forEach(function (x, i) { x.open = abiertos.indexOf(i) >= 0; });
   }
   window.addEventListener('beforeprint', abrirTodos);
   window.addEventListener('afterprint', restaurar);
@@ -255,53 +279,52 @@
         '<div class="fila"><span>Sin ninguna conexión</span><span>' + num(con.sinConexionActivos) + ' activos · ' + num(con.sinConexionNoInicio) + ' no iniciaron · ' + num(con.sinConexionDesisten) + ' desisten</span></div></div>' +
       '</div>';
 
+    var cl = d.clases || [];
+    var porN = {};
+    cl.forEach(function (c) { porN[c.n] = c; });
+    var primeraProx = null;
+    cl.forEach(function (c) { if (!c.realizada && primeraProx === null) primeraProx = c.n; });
     h += '<h2>Asistencia a clases · base ' + num(a.base) + ' inscritos</h2><div class="panel">';
     var pendientes = [];
     a.clases.forEach(function (k) {
-      if (!k.realizada) { pendientes.push(k); return; }
-      h += '<div class="bloque"><div class="cab"><span>Clase ' + k.n + ' · ' + esc(k.fecha) + '</span>' +
-        '<span>' + num(k.presentes) + ' presentes · ' + pct(k.pct) + '</span></div>' +
-        '<div class="pista"><div class="relleno" style="width:' + Math.min(100, k.pct) + '%"></div></div>' +
-        '<div class="det">SENCE ' + num(k.presSence) + ' de ' + num(a.baseSence) + ' (' + pct(k.pctSence) + ')' +
-        ' · Sin SENCE ' + num(k.presSin) + ' de ' + num(a.baseSin) + ' (' + pct(k.pctSin) + ')</div></div>';
+      var c = porN[k.n];
+      if (!c) {
+        if (!k.realizada) { pendientes.push(k); return; }
+        h += '<div class="clase">' + barraAsistencia(k, a) + '</div>';
+        return;
+      }
+      var mods = c.modulos.map(function (m) { return m.modulo; });
+      var frase = c.realizada
+        ? 'Clase realizada · ' + (mods.length > 1 ? 'se abordaron los módulos ' : 'se abordó el módulo ') + listaNum(mods)
+        : 'Próxima clase · vamos a abordar ' + (mods.length > 1 ? 'los módulos ' : 'el módulo ') + listaNum(mods);
+      h += '<div class="clase"><div class="cl-cab"><span class="cl-tit">Clase ' + c.n + ' · ' + esc(fechaLargaClase(c.fecha)) + '</span>' +
+        '<span class="cl-badge ' + (c.realizada ? 'ok' : 'prox') + '">' + (c.realizada ? 'Realizada' : 'Próxima') + '</span></div>' +
+        '<div class="cl-sub">' + esc(frase) + '</div>';
+      var vistos = {}, botones = '';
+      c.modulos.forEach(function (m) {
+        var clave = (m.presentacion || '') + '|' + (m.grabacion || '');
+        if (vistos[clave]) return;
+        vistos[clave] = true;
+        botones += enlaces(m);
+      });
+      if (botones) h += '<div class="enl">' + botones + '</div>';
+      h += '<details class="cont"' + (c.n === primeraProx ? ' open' : '') + '><summary>Contenido de la clase</summary>';
+      c.modulos.forEach(function (m) {
+        h += '<div class="mod2"><div class="mt">MÓDULO ' + m.modulo + ' · ' + esc(m.nombre) + '</div>';
+        if (m.objetivo) h += '<p>' + esc(m.objetivo) + '</p>';
+        if (m.temas.length) h += '<ul>' + m.temas.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+        h += '</div>';
+      });
+      h += '</details>';
+      if (c.realizada) h += barraAsistencia(k, a);
+      else h += '<div class="det">La asistencia se registra una vez realizada la clase.</div>';
+      h += '</div>';
     });
     if (pendientes.length) {
-      h += '<div class="pendientes">Pendientes: ' +
+      h += '<div class="pendientes">Otras fechas pendientes: ' +
         pendientes.map(function (k) { return '<span class="pend">' + esc(k.fecha) + '</span>'; }).join('') + '</div>';
     }
     h += '</div>';
-
-    var cl = d.clases || [];
-    if (cl.length) {
-      var sel = window.claseSel;
-      if (!cl.some(function (c) { return c.n === sel; })) {
-        var prox = cl.filter(function (c) { return !c.realizada; })[0];
-        sel = prox ? prox.n : cl[cl.length - 1].n;
-      }
-      window.claseSel = sel;
-      h += '<h2>Clases del curso · pincha una fecha</h2><div class="fechas">';
-      cl.forEach(function (c) {
-        var mods = c.modulos.map(function (m) { return m.modulo; });
-        var txt = (c.realizada ? 'Realizada' : 'Próxima') + ' · ' + (mods.length > 1 ? 'Módulos ' + mods.slice(0, -1).join(', ') + ' y ' + mods[mods.length - 1] : 'Módulo ' + mods[0]);
-        h += '<button class="fch ' + (c.realizada ? 'ok ' : '') + (c.n === sel ? 'sel' : '') + '" data-n="' + c.n + '" onclick="selClase(' + c.n + ')">' +
-          esc(fechaMini(c.fecha)) + '<small>' + esc(txt) + '</small></button>';
-      });
-      h += '</div>';
-      cl.forEach(function (c) {
-        h += '<div class="det2" data-n="' + c.n + '"' + (c.n === sel ? '' : ' hidden') + '>' +
-          '<h4>Clase ' + c.n + ' · ' + esc(fechaLargaClase(c.fecha)) + ' · 18:00 a 22:00</h4>' +
-          '<div class="sub">' + (c.realizada ? 'Clase realizada: se abordó ' : 'En esta clase vamos a abordar ') + esc(listaModulos(c.modulos)) + '</div>';
-        c.modulos.forEach(function (m) {
-          h += '<div class="mod2"><div class="mt">MÓDULO ' + m.modulo + ' · ' + esc(m.nombre) + '</div>';
-          var e = enlaces(m);
-          if (e) h += '<div class="enl">' + e + '</div>';
-          if (m.objetivo) h += '<p>' + esc(m.objetivo) + '</p>';
-          if (m.temas.length) h += '<ul>' + m.temas.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
-          h += '</div>';
-        });
-        h += '</div>';
-      });
-    }
 
     h += '<h2>Entrega de actividades por módulo · base ' + num(ac.base) + ' participantes SENCE</h2>' +
       '<div class="leyenda"><span><span class="cuadro" style="background:var(--verde)"></span>Entregada (calificada o por calificar)</span>' +
@@ -318,6 +341,11 @@
       h += '<div class="sep">Evaluación del módulo</div>' + filaEntrega('Evaluación final del módulo', m.evaluacion, ac.base) +
         '</div></details>';
     });
+
+    h += '<details class="opina"><summary>¿Qué opinan los participantes?</summary><div class="testimonios">' +
+      TESTIMONIOS.map(function (t) {
+        return '<div class="testi"><q>' + esc(t.texto) + '</q><div class="quien">' + esc(t.nombre) + '</div></div>';
+      }).join('') + '</div></details>';
 
     h += '<div class="pie"><span>Actualizado: ' + esc(d.actualizado) + '</span>' +
       '<span class="acciones no-imprimir"><button onclick="cargar()">Actualizar datos</button>' +
