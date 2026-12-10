@@ -41,7 +41,7 @@
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
   .chip { border: 1px solid var(--acento); background: rgba(190, 52, 85, .22); border-radius: 999px; padding: 4px 14px; font-size: 13px; }
   .chip.cierre { background: #fff; color: var(--acento); border-color: #fff; }
-  .rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
   .num-card { background: var(--tarjeta); border: 1px solid var(--acento-borde); border-radius: 10px; padding: 13px 14px; }
   .num-card .et { font-size: 12px; color: var(--texto-suave); }
   .num-card .num { font-size: 28px; margin-top: 2px; }
@@ -53,6 +53,8 @@
   .barra { display: flex; height: 14px; border-radius: 7px; overflow: hidden; gap: 2px; }
   .fila { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; margin-top: 8px; }
   .cuadro { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
+  .destacada { color: var(--amarillo); font-weight: 600; }
+  .nota .fila { font-size: 13px; }
   .nota { font-size: 12px; color: var(--texto-suave); margin-top: 10px; border-top: 1px solid rgba(255, 255, 255, .1); padding-top: 8px; }
   .grande { font-size: 36px; margin: 4px 0 8px; }
   .pista { height: 10px; background: var(--pista); border-radius: 5px; }
@@ -173,9 +175,11 @@
     h += '<h2>Participantes · ' + num(p.total) + ' inscritos</h2><div class="rejilla">' +
       tarjeta('Inscritos SENCE', p.sence.inscritos) +
       tarjeta('SENCE activos', p.sence.activos) +
+      tarjeta('SENCE no iniciaron', p.sence.noIniciaron, true) +
       tarjeta('SENCE que desisten', p.sence.desisten, true) +
       tarjeta('Inscritos sin SENCE', p.sin.inscritos) +
       tarjeta('Sin SENCE activos', p.sin.activos) +
+      tarjeta('Sin SENCE no iniciaron', p.sin.noIniciaron, true) +
       tarjeta('Sin SENCE que desisten', p.sin.desisten, true) + '</div>';
     if (p.sinTipo > 0) {
       h += '<div class="aviso">Hay ' + num(p.sinTipo) + ' persona(s) en "Curso 1" sin Tipo (SENCE o Sin SENCE). No están en estas cifras.</div>';
@@ -187,11 +191,14 @@
         '<div style="flex:' + pre.sinFirmar + ';background:var(--amarillo)"></div></div>' +
         '<div class="fila"><span><span class="cuadro" style="background:var(--acento)"></span>Firmado</span><span>' + num(pre.firmado) + ' · ' + pct(pre.pctFirmado) + '</span></div>' +
         '<div class="fila"><span><span class="cuadro" style="background:var(--amarillo)"></span>Sin firmar</span><span>' + num(pre.sinFirmar) + ' · ' + pct(Math.round((100 - pre.pctFirmado) * 10) / 10) + '</span></div>' +
-        '<div class="nota">De los ' + num(pre.sinFirmar) + ' sin firmar, ' + num(pre.sinFirmarActivos) + ' siguen activos y ' + num(pre.sinFirmarDesisten) + ' desisten.</div></div>' +
+        '<div class="nota">De los ' + num(pre.sinFirmar) + ' sin firmar:' +
+          '<div class="fila destacada"><span>Activos, pendientes de firma</span><span>' + num(pre.sinFirmarActivos) + '</span></div>' +
+          '<div class="fila"><span>No iniciaron (por eso no firmaron)</span><span>' + num(pre.sinFirmarNoInicio) + '</span></div>' +
+          '<div class="fila"><span>Desisten</span><span>' + num(pre.sinFirmarDesisten) + '</span></div></div></div>' +
       '<div class="panel"><div class="tit">Conexiones SENCE · ' + num(con.base) + ' participantes SENCE</div>' +
         '<div class="grande">' + num(con.total) + '</div>' +
         '<div class="fila"><span>Se han conectado al menos una vez</span><span>' + num(con.conectados) + '</span></div>' +
-        '<div class="fila"><span>Sin ninguna conexión</span><span>' + num(con.sinConexionActivos) + ' activos · ' + num(con.sinConexionDesisten) + ' desisten</span></div></div>' +
+        '<div class="fila"><span>Sin ninguna conexión</span><span>' + num(con.sinConexionActivos) + ' activos · ' + num(con.sinConexionNoInicio) + ' no iniciaron · ' + num(con.sinConexionDesisten) + ' desisten</span></div></div>' +
       '</div>';
 
     h += '<h2>Asistencia a clases · base ' + num(a.base) + ' inscritos</h2><div class="panel">';
