@@ -71,6 +71,24 @@
   .pie { font-size: 12px; color: var(--texto-tenue); margin-top: 18px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
   button { font: inherit; font-size: 12px; background: var(--acento); color: #fff; border: 0; border-radius: 8px; padding: 6px 14px; cursor: pointer; }
 
+  .rec { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; padding: 10px 12px; border: 1px solid rgba(255, 255, 255, .12); border-radius: 10px; background: rgba(190, 52, 85, .08); }
+  .rec .t { font-size: 12px; color: var(--rosa-claro); margin-right: auto; }
+  a.bl { font-size: 12px; color: #fff; text-decoration: none; background: var(--acento); border: 1px solid var(--acento); border-radius: 8px; padding: 6px 14px; display: inline-block; }
+  a.bl.sec { background: transparent; }
+  a.bl:hover { filter: brightness(1.15); }
+  .fechas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  button.fch { text-align: left; border: 1px solid var(--acento-borde); background: var(--tarjeta); color: #fff; border-radius: 12px; padding: 10px 16px; font-size: 13px; min-width: 160px; }
+  button.fch small { display: block; color: var(--texto-suave); font-size: 11px; margin-top: 2px; }
+  button.fch.ok small { color: var(--verde); }
+  button.fch.sel { border-color: var(--acento); background: rgba(190, 52, 85, .25); }
+  .det2 { background: var(--tarjeta); border: 1px solid var(--acento); border-radius: 12px; padding: 16px 18px; }
+  .det2 h4 { margin: 0 0 2px; font-size: 15px; font-weight: normal; }
+  .det2 .sub { font-size: 12px; color: var(--rosa-claro); margin-bottom: 4px; }
+  .mod2 { border-top: 1px solid rgba(255, 255, 255, .12); padding-top: 10px; margin-top: 12px; }
+  .mod2 .mt { color: var(--rosa-claro); font-size: 12px; margin-bottom: 4px; }
+  .mod2 p { margin: 4px 0 6px; font-size: 13px; }
+  .mod2 ul { margin: 0; padding-left: 18px; font-size: 12px; color: var(--texto-suave); }
+  .mod2 .enl { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
   details.modulo { background: var(--tarjeta); border: 1px solid var(--acento-borde); border-radius: 12px; margin-bottom: 10px; }
   details.modulo > summary { list-style: none; cursor: pointer; padding: 14px 18px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
   details.modulo > summary::-webkit-details-marker { display: none; }
@@ -86,6 +104,8 @@
   .acciones { display: flex; gap: 8px; }
   button.sec { background: transparent; border: 1px solid var(--acento); }
   @media print {
+    .det2[hidden] { display: block !important; }
+    .fechas { display: none; }
     @page { size: A4; margin: 10mm; }
     html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: var(--fondo) !important; }
     body { padding: 0; }
@@ -104,6 +124,40 @@
   // Pega aquí la dirección /exec de tu implementación de Apps Script.
   var URL_DATOS = 'https://script.google.com/macros/s/AKfycbykG_k3sNsl1J6GGO6hSVutAQR39xj2OlejGImvRAN9wy_zdSLnTbNznTqs7rM2EvLF/exec';
 
+  var MESES_L = { ene: 'enero', feb: 'febrero', mar: 'marzo', abr: 'abril', may: 'mayo', jun: 'junio', jul: 'julio', ago: 'agosto', sep: 'septiembre', oct: 'octubre', nov: 'noviembre', dic: 'diciembre' };
+  function fechaLargaClase(f) {
+    var m = String(f).trim().match(/^(\d+)\s+([a-zñ]+)/i);
+    return m ? 'lunes ' + m[1] + ' de ' + (MESES_L[m[2].toLowerCase()] || m[2]) : String(f);
+  }
+  function fechaMini(f) { return 'Lun ' + String(f).trim(); }
+  function urlOk(u) { return /^https?:\/\//i.test(u || ''); }
+  function enlaces(m) {
+    var x = '';
+    if (urlOk(m.presentacion)) x += '<a class="bl sec" target="_blank" rel="noopener" href="' + esc(m.presentacion) + '">Ver presentación</a>';
+    if (urlOk(m.grabacion)) x += '<a class="bl" target="_blank" rel="noopener" href="' + esc(m.grabacion) + '">Ver grabación</a>';
+    return x;
+  }
+  function listaModulos(ms) {
+    var n = ms.map(function (m) { return 'el módulo ' + m.modulo; });
+    return n.length > 1 ? n.slice(0, -1).join(', ') + ' y ' + n[n.length - 1] : n[0];
+  }
+  function recursosModulo(clases, num_) {
+    for (var i = 0; i < clases.length; i++) {
+      for (var j = 0; j < clases[i].modulos.length; j++) {
+        var m = clases[i].modulos[j];
+        if (m.modulo === num_) {
+          var e = enlaces(m);
+          return e ? '<div class="rec"><span class="t">Clase ' + clases[i].n + ' · ' + esc(fechaLargaClase(clases[i].fecha)) + '</span>' + e + '</div>' : '';
+        }
+      }
+    }
+    return '';
+  }
+  window.selClase = function (n) {
+    window.claseSel = n;
+    document.querySelectorAll('.fch').forEach(function (b) { b.classList.toggle('sel', Number(b.getAttribute('data-n')) === n); });
+    document.querySelectorAll('.det2').forEach(function (p) { p.hidden = Number(p.getAttribute('data-n')) !== n; });
+  };
   function esc(t) {
     return String(t === null || t === undefined ? '' : t)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -217,6 +271,38 @@
     }
     h += '</div>';
 
+    var cl = d.clases || [];
+    if (cl.length) {
+      var sel = window.claseSel;
+      if (!cl.some(function (c) { return c.n === sel; })) {
+        var prox = cl.filter(function (c) { return !c.realizada; })[0];
+        sel = prox ? prox.n : cl[cl.length - 1].n;
+      }
+      window.claseSel = sel;
+      h += '<h2>Clases del curso · pincha una fecha</h2><div class="fechas">';
+      cl.forEach(function (c) {
+        var mods = c.modulos.map(function (m) { return m.modulo; });
+        var txt = (c.realizada ? 'Realizada' : 'Próxima') + ' · ' + (mods.length > 1 ? 'Módulos ' + mods.slice(0, -1).join(', ') + ' y ' + mods[mods.length - 1] : 'Módulo ' + mods[0]);
+        h += '<button class="fch ' + (c.realizada ? 'ok ' : '') + (c.n === sel ? 'sel' : '') + '" data-n="' + c.n + '" onclick="selClase(' + c.n + ')">' +
+          esc(fechaMini(c.fecha)) + '<small>' + esc(txt) + '</small></button>';
+      });
+      h += '</div>';
+      cl.forEach(function (c) {
+        h += '<div class="det2" data-n="' + c.n + '"' + (c.n === sel ? '' : ' hidden') + '>' +
+          '<h4>Clase ' + c.n + ' · ' + esc(fechaLargaClase(c.fecha)) + ' · 18:00 a 22:00</h4>' +
+          '<div class="sub">' + (c.realizada ? 'Clase realizada: se abordó ' : 'En esta clase vamos a abordar ') + esc(listaModulos(c.modulos)) + '</div>';
+        c.modulos.forEach(function (m) {
+          h += '<div class="mod2"><div class="mt">MÓDULO ' + m.modulo + ' · ' + esc(m.nombre) + '</div>';
+          var e = enlaces(m);
+          if (e) h += '<div class="enl">' + e + '</div>';
+          if (m.objetivo) h += '<p>' + esc(m.objetivo) + '</p>';
+          if (m.temas.length) h += '<ul>' + m.temas.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+          h += '</div>';
+        });
+        h += '</div>';
+      });
+    }
+
     h += '<h2>Entrega de actividades por módulo · base ' + num(ac.base) + ' participantes SENCE</h2>' +
       '<div class="leyenda"><span><span class="cuadro" style="background:var(--verde)"></span>Entregada (calificada o por calificar)</span>' +
       '<span><span class="cuadro" style="background:var(--amarillo)"></span>Sin entregar</span></div>';
@@ -227,7 +313,7 @@
       h += '<details class="modulo"><summary><span class="mod-num">Módulo ' + m.modulo + '</span>' +
         '<span class="mod-nom">' + esc(m.nombre) + '</span>' +
         '<span class="mod-badge">' + (iniciado ? 'Con entregas' : 'Sin entregas aún') + '</span>' +
-        '<span class="mod-hint"></span></summary><div class="mod-cuerpo">';
+        '<span class="mod-hint"></span></summary><div class="mod-cuerpo">' + recursosModulo(cl, m.modulo);
       m.tareas.forEach(function (t) { h += filaEntrega('Actividad ' + t.n, t, ac.base); });
       h += '<div class="sep">Evaluación del módulo</div>' + filaEntrega('Evaluación final del módulo', m.evaluacion, ac.base) +
         '</div></details>';
