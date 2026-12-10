@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard · Curso IA generativa · Empoderatech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet">
+<style>
+  /* Identidad Empoderatech (colores tomados del login de la plataforma).
+     Para cambiar colores, edita solo este bloque. */
+  :root {
+    --fondo: #00060F;
+    --tarjeta: #0E1219;
+    --pista: #1A2130;
+    --acento: #BE3455;
+    --acento-borde: rgba(190, 52, 85, 0.35);
+    --rosa-claro: #E7B8C4;
+    --rosa-tenue: #D57E91;
+    --texto: #FFFFFF;
+    --texto-suave: #A8B0BD;
+    --texto-tenue: #7D8696;
+    --verde: #2FB47C;
+    --amarillo: #F2A93B;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 22px; background: var(--fondo); color: var(--texto);
+         font-family: 'Varela Round', Arial, Helvetica, sans-serif; line-height: 1.4; }
+  .contenedor { max-width: 1000px; margin: 0 auto; }
+  h2 { font-size: 13px; font-weight: normal; color: var(--texto-suave); margin: 26px 0 8px; letter-spacing: .2px; }
+  .encabezado { border-radius: 12px; padding: 22px 24px; border: 1px solid rgba(190, 52, 85, .45);
+    background: radial-gradient(120% 160% at 100% 100%, #B72D4E 0%, #5A1830 38%, #0E1219 72%); }
+  .logo { height: 48px; display: block; margin-bottom: 14px; }
+  .titulo { font-size: 22px; margin: 0 0 4px; font-weight: normal; }
+  .subtitulo { font-size: 13px; color: var(--rosa-claro); margin-bottom: 14px; }
+  .datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+  .dato { background: rgba(0, 6, 15, .55); border: 1px solid rgba(255, 255, 255, .12); border-radius: 10px; padding: 10px 12px; }
+  .dato .et { font-size: 12px; color: var(--rosa-claro); }
+  .dato .val { font-size: 16px; margin-top: 2px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .chip { border: 1px solid var(--acento); background: rgba(190, 52, 85, .22); border-radius: 999px; padding: 4px 14px; font-size: 13px; }
+  .chip.cierre { background: #fff; color: var(--acento); border-color: #fff; }
+  .rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .num-card { background: var(--tarjeta); border: 1px solid var(--acento-borde); border-radius: 10px; padding: 13px 14px; }
+  .num-card .et { font-size: 12px; color: var(--texto-suave); }
+  .num-card .num { font-size: 28px; margin-top: 2px; }
+  .num-card.baja .num { color: var(--rosa-tenue); }
+  .panel { background: var(--tarjeta); border: 1px solid var(--acento-borde); border-radius: 12px; padding: 16px 18px; }
+  .dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; margin-top: 12px; }
+  .tres { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+  .tit { font-size: 13px; color: var(--texto-suave); margin-bottom: 10px; }
+  .barra { display: flex; height: 14px; border-radius: 7px; overflow: hidden; gap: 2px; }
+  .fila { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; margin-top: 8px; }
+  .cuadro { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
+  .nota { font-size: 12px; color: var(--texto-suave); margin-top: 10px; border-top: 1px solid rgba(255, 255, 255, .1); padding-top: 8px; }
+  .grande { font-size: 36px; margin: 4px 0 8px; }
+  .pista { height: 10px; background: var(--pista); border-radius: 5px; }
+  .relleno { height: 10px; background: var(--acento); border-radius: 5px; }
+  .bloque { margin-bottom: 16px; font-size: 13px; }
+  .bloque .cab { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 5px; }
+  .det { font-size: 12px; color: var(--texto-suave); margin-top: 4px; }
+  .pendientes { font-size: 12px; color: var(--texto-suave); }
+  .pend { display: inline-block; background: var(--pista); color: var(--texto-suave); border-radius: 6px; padding: 3px 10px; margin: 0 4px 4px 0; }
+  .leyenda { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: var(--texto-suave); margin: 0 0 10px; }
+  .barra2 { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--amarillo); }
+  .barra2 div { background: var(--verde); height: 10px; }
+  .sep { font-size: 12px; color: var(--rosa-claro); border-top: 1px solid rgba(255, 255, 255, .15); padding-top: 12px; margin: 4px 0 10px; }
+  .pie { font-size: 12px; color: var(--texto-tenue); margin-top: 18px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  button { font: inherit; font-size: 12px; background: var(--acento); color: #fff; border: 0; border-radius: 8px; padding: 6px 14px; cursor: pointer; }
+
+  details.modulo { background: var(--tarjeta); border: 1px solid var(--acento-borde); border-radius: 12px; margin-bottom: 10px; }
+  details.modulo > summary { list-style: none; cursor: pointer; padding: 14px 18px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  details.modulo > summary::-webkit-details-marker { display: none; }
+  details.modulo > summary:hover { background: rgba(190, 52, 85, .08); border-radius: 12px; }
+  .mod-num { background: var(--acento); border-radius: 8px; padding: 3px 10px; font-size: 12px; white-space: nowrap; }
+  .mod-nom { flex: 1; min-width: 200px; font-size: 14px; }
+  .mod-badge { font-size: 12px; color: var(--texto-suave); background: var(--pista); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+  .mod-hint { font-size: 12px; color: var(--rosa-tenue); white-space: nowrap; }
+  .mod-hint::before { content: 'Pincha aquí para desplegar ▾'; }
+  details[open] .mod-hint::before { content: 'Pincha aquí para cerrar ▴'; }
+  .mod-cuerpo { padding: 4px 18px 8px; border-top: 1px solid rgba(255, 255, 255, .1); }
+  .mod-cuerpo .bloque:first-child { margin-top: 14px; }
+  .acciones { display: flex; gap: 8px; }
+  button.sec { background: transparent; border: 1px solid var(--acento); }
+  @media print {
+    @page { size: A4; margin: 10mm; }
+    html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: var(--fondo) !important; }
+    body { padding: 0; }
+    .no-imprimir { display: none !important; }
+    .panel, details.modulo, .num-card, .encabezado { break-inside: avoid; }
+    .mod-hint { display: none; }
+  }
+  .error { background: #3A1420; color: #FFD3DC; border: 1px solid var(--acento); border-radius: 10px; padding: 14px; font-size: 14px; }
+  .aviso { background: #3A2A0E; color: #FFE0A8; border-radius: 8px; padding: 10px 14px; font-size: 13px; margin-top: 12px; }
+</style>
+</head>
+<body>
+<div class="contenedor" id="app"><div>Cargando datos…</div></div>
+
+<script>
+  // Pega aquí la dirección /exec de tu implementación de Apps Script.
+  var URL_DATOS = 'https://script.google.com/macros/s/AKfycbykG_k3sNsl1J6GGO6hSVutAQR39xj2OlejGImvRAN9wy_zdSLnTbNznTqs7rM2EvLF/exec';
+
+  function esc(t) {
+    return String(t === null || t === undefined ? '' : t)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function num(n) { return Number(n).toLocaleString('es-CL'); }
+  function pct(n) { return String(n).replace('.', ',') + '%'; }
+
+  function mostrarError(msg) {
+    document.getElementById('app').innerHTML = '<div class="error">No se pudo leer la planilla. ' + esc(msg) + '</div>';
+  }
+
+  function cargar() {
+    if (URL_DATOS.indexOf('https://') !== 0) {
+      mostrarError('Falta configurar URL_DATOS en index.html.');
+      return;
+    }
+    document.getElementById('app').innerHTML = '<div>Cargando datos…</div>';
+    fetch(URL_DATOS)
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (d.error) { mostrarError(d.error); } else { dibujar(d); } })
+      .catch(function (e) { mostrarError(e && e.message ? e.message : e); });
+  }
+
+  // "Descargar PDF": abre el cuadro de impresión del navegador (elegir "Guardar como PDF").
+  // Antes de imprimir se despliegan todos los módulos y después se dejan como estaban.
+  var abiertos = [];
+  function abrirTodos() {
+    abiertos = [];
+    document.querySelectorAll('details.modulo').forEach(function (x, i) { if (x.open) abiertos.push(i); x.open = true; });
+  }
+  function restaurar() {
+    document.querySelectorAll('details.modulo').forEach(function (x, i) { x.open = abiertos.indexOf(i) >= 0; });
+  }
+  window.addEventListener('beforeprint', abrirTodos);
+  window.addEventListener('afterprint', restaurar);
+  function descargarPDF() { window.print(); }
+
+  function tarjeta(et, n, baja) {
+    return '<div class="num-card' + (baja ? ' baja' : '') + '"><div class="et">' + esc(et) + '</div><div class="num">' + num(n) + '</div></div>';
+  }
+
+  // Una fila de entrega: verde = entregada (calificada o por calificar), amarillo = sin entregar.
+  function filaEntrega(etiqueta, e, base) {
+    var entregadas = e.calificadas + e.porCalificar;
+    var ancho = base ? entregadas / base * 100 : 0;
+    return '<div class="bloque"><div class="cab"><span>' + esc(etiqueta) + '</span>' +
+      '<span>' + num(entregadas) + (entregadas === 1 ? ' entregada' : ' entregadas') + ' · ' + num(e.sinEntregar) + ' sin entregar</span></div>' +
+      '<div class="barra2"><div style="width:' + ancho + '%"></div></div>' +
+      '<div class="det">' + num(e.calificadas) + (e.calificadas === 1 ? ' calificada' : ' calificadas') + ' · ' + num(e.porCalificar) + ' por calificar</div></div>';
+  }
+
+  function dibujar(d) {
+    var c = d.curso, p = d.participantes, pre = d.precontrato, con = d.conexiones, a = d.asistencia, ac = d.actividades;
+    var h = '';
+
+    h += '<div class="encabezado"><img class="logo" src="logo.png" alt="e-tech">' +
+      '<div class="titulo">' + esc(c.nombre) + '</div>' +
+      '<div class="subtitulo">Curso SENCE financiado por Accenture, ejecutado por Empoderatech.</div>' +
+      '<div class="datos">' +
+        '<div class="dato"><div class="et">Duración</div><div class="val">' + esc(c.horas) + ' horas</div></div>' +
+        '<div class="dato"><div class="et">Inicio SENCE</div><div class="val">' + esc(c.inicio) + '</div></div>' +
+        '<div class="dato"><div class="et">Término SENCE</div><div class="val">' + esc(c.termino) + '</div></div>' +
+        '<div class="dato"><div class="et">Cierre del curso</div><div class="val">' + esc(c.cierre) + '</div></div>' +
+      '</div>' +
+      '<div class="subtitulo" style="margin:14px 0 0">Masterclass, lunes</div><div class="chips">' +
+        c.masterclass.map(function (m) { return '<span class="chip">' + esc(m) + '</span>'; }).join('') +
+      '</div></div>';
+
+    h += '<h2>Participantes · ' + num(p.total) + ' inscritos</h2><div class="rejilla">' +
+      tarjeta('Inscritos SENCE', p.sence.inscritos) +
+      tarjeta('SENCE activos', p.sence.activos) +
+      tarjeta('SENCE que desisten', p.sence.desisten, true) +
+      tarjeta('Inscritos sin SENCE', p.sin.inscritos) +
+      tarjeta('Sin SENCE activos', p.sin.activos) +
+      tarjeta('Sin SENCE que desisten', p.sin.desisten, true) + '</div>';
+    if (p.sinTipo > 0) {
+      h += '<div class="aviso">Hay ' + num(p.sinTipo) + ' persona(s) en "Curso 1" sin Tipo (SENCE o Sin SENCE). No están en estas cifras.</div>';
+    }
+
+    h += '<div class="dos">' +
+      '<div class="panel"><div class="tit">Precontrato · ' + num(pre.base) + ' SENCE</div>' +
+        '<div class="barra"><div style="flex:' + pre.firmado + ';background:var(--acento)"></div>' +
+        '<div style="flex:' + pre.sinFirmar + ';background:var(--amarillo)"></div></div>' +
+        '<div class="fila"><span><span class="cuadro" style="background:var(--acento)"></span>Firmado</span><span>' + num(pre.firmado) + ' · ' + pct(pre.pctFirmado) + '</span></div>' +
+        '<div class="fila"><span><span class="cuadro" style="background:var(--amarillo)"></span>Sin firmar</span><span>' + num(pre.sinFirmar) + ' · ' + pct(Math.round((100 - pre.pctFirmado) * 10) / 10) + '</span></div>' +
+        '<div class="nota">De los ' + num(pre.sinFirmar) + ' sin firmar, ' + num(pre.sinFirmarActivos) + ' siguen activos y ' + num(pre.sinFirmarDesisten) + ' desisten.</div></div>' +
+      '<div class="panel"><div class="tit">Conexiones SENCE · ' + num(con.base) + ' participantes SENCE</div>' +
+        '<div class="grande">' + num(con.total) + '</div>' +
+        '<div class="fila"><span>Se han conectado al menos una vez</span><span>' + num(con.conectados) + '</span></div>' +
+        '<div class="fila"><span>Sin ninguna conexión</span><span>' + num(con.sinConexion) + '</span></div>' +
+        '<div class="fila"><span>Con menos de ' + con.umbral + ' conexiones (al menos 1)</span><span>' + num(con.pocas) + '</span></div></div>' +
+      '</div>';
+
+    h += '<h2>Asistencia a clases · base ' + num(a.base) + ' inscritos</h2><div class="panel">';
+    var pendientes = [];
+    a.clases.forEach(function (k) {
+      if (!k.realizada) { pendientes.push(k); return; }
+      h += '<div class="bloque"><div class="cab"><span>Clase ' + k.n + ' · ' + esc(k.fecha) + '</span>' +
+        '<span>' + num(k.presentes) + ' presentes · ' + pct(k.pct) + '</span></div>' +
+        '<div class="pista"><div class="relleno" style="width:' + Math.min(100, k.pct) + '%"></div></div>' +
+        '<div class="det">SENCE ' + num(k.presSence) + ' de ' + num(a.baseSence) + ' (' + pct(k.pctSence) + ')' +
+        ' · Sin SENCE ' + num(k.presSin) + ' de ' + num(a.baseSin) + ' (' + pct(k.pctSin) + ')</div></div>';
+    });
+    if (pendientes.length) {
+      h += '<div class="pendientes">Pendientes: ' +
+        pendientes.map(function (k) { return '<span class="pend">' + esc(k.fecha) + '</span>'; }).join('') + '</div>';
+    }
+    h += '</div>';
+
+    h += '<h2>Entrega de actividades por módulo · base ' + num(ac.base) + ' participantes SENCE</h2>' +
+      '<div class="leyenda"><span><span class="cuadro" style="background:var(--verde)"></span>Entregada (calificada o por calificar)</span>' +
+      '<span><span class="cuadro" style="background:var(--amarillo)"></span>Sin entregar</span></div>';
+    ac.modulos.forEach(function (m) {
+      var total = 0;
+      m.tareas.forEach(function (t) { total += t.calificadas + t.porCalificar; });
+      var iniciado = total + m.evaluacion.calificadas + m.evaluacion.porCalificar > 0;
+      h += '<details class="modulo"><summary><span class="mod-num">Módulo ' + m.modulo + '</span>' +
+        '<span class="mod-nom">' + esc(m.nombre) + '</span>' +
+        '<span class="mod-badge">' + (iniciado ? 'Con entregas' : 'Sin entregas aún') + '</span>' +
+        '<span class="mod-hint"></span></summary><div class="mod-cuerpo">';
+      m.tareas.forEach(function (t) { h += filaEntrega('Actividad ' + t.n, t, ac.base); });
+      h += '<div class="sep">Evaluación del módulo</div>' + filaEntrega('Evaluación final del módulo', m.evaluacion, ac.base) +
+        '</div></details>';
+    });
+
+    h += '<div class="pie"><span>Actualizado: ' + esc(d.actualizado) + '</span>' +
+      '<span class="acciones no-imprimir"><button onclick="cargar()">Actualizar datos</button>' +
+      '<button class="sec" onclick="descargarPDF()">Descargar PDF</button></span>' +
+      '<span>Fuente: planilla Participantes curso IA 100 horas</span></div>';
+
+    document.getElementById('app').innerHTML = h;
+  }
+
+  cargar();
+</script>
+</body>
+</html>
